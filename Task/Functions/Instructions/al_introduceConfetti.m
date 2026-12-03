@@ -18,7 +18,7 @@ if strcmp(taskParam.gParam.taskType, 'Sleep')
 
     [taskData, taskParam] = al_keyboardLoop(taskParam, taskData, trial, initRT_Timestamp, txt);
 
-elseif strcmp(taskParam.gParam.taskType, 'Hamburg') || strcmp(taskParam.gParam.taskType, 'asymReward') || strcmp(taskParam.gParam.taskType, 'Leipzig') || strcmp(taskParam.gParam.taskType, 'HamburgEEG') 
+elseif strcmp(taskParam.gParam.taskType, 'Hamburg') || strcmp(taskParam.gParam.taskType, 'asymReward') || strcmp(taskParam.gParam.taskType, 'Leipzig') || strcmp(taskParam.gParam.taskType, 'HamburgEEG') || strcmp(taskParam.gParam.taskType, 'HamburgCPOddballEEG') 
     
     % Participant indicates prediction
     condition = 'main';

@@ -258,6 +258,12 @@ elseif isequal(taskParam.gParam.taskType, 'Hamburg')
         end
     end
 
+    % Changepoint vs. oddball EEG version (children)
+elseif isequal(taskParam.gParam.taskType, 'HamburgCPOddballEEG')
+
+    % All codes are defined in one place (see al_cpOddballEEGTriggerCodes)
+    triggerID = al_cpOddballEEGGetTrigger(taskParam, taskData, condition, trial, Tevent);
+
 else
     triggerID = 255;
 end
@@ -268,7 +274,13 @@ if taskParam.gParam.eyeTracker && isequal(taskParam.trialflow.exp, 'exp') || tas
 end
 
 % Send the EEG trigger
-if taskParam.gParam.sendTrigger == true
+if taskParam.gParam.sendTrigger == true && isequal(taskParam.gParam.taskType, 'HamburgCPOddballEEG')
+
+    % Hardware layer of cpOddballEEG version (BrainVision Recorder);
+    % triggers are only sent during experimental blocks
+    al_cpOddballEEGWriteTrigger(taskParam, triggerID);
+
+elseif taskParam.gParam.sendTrigger == true
     %     outp(taskParam.triggers.port, trigger); This is the Dresden version
     %     WaitSecs(1/taskParam.triggers.sampleRate);
     %     outp(taskParam.triggers.port,0) % Set port to 0.

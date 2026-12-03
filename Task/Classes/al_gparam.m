@@ -18,6 +18,7 @@ classdef al_gparam
         
         haz % hazard rate determining probability of a changepoint
         hazVar % variability hazard rate
+        oddballProb % probability of an oddball (oddball condition of cpOddballEEG version)
         safe % number of trials after changepoint during which no change point occurs
         safeVar % safe trials variability changepoint
 
@@ -99,6 +100,7 @@ classdef al_gparam
             self.pushConcentration = nan;
             self.haz = 0.125; 
             self.hazVar = nan;
+            self.oddballProb = nan;
             self.safe = 3;
             self.safeVar = 10;
             self.shieldMu = 15;                   

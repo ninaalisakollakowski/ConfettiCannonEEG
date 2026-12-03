@@ -54,7 +54,7 @@ if strcmp(taskParam.gParam.taskType, 'sleep') || strcmp(taskParam.gParam.taskTyp
     varargout{1} = taskData;
     varargout{2} = taskParam;
 
-elseif strcmp(taskParam.gParam.taskType, 'Hamburg') || strcmp(taskParam.gParam.taskType, 'HamburgEEG')
+elseif strcmp(taskParam.gParam.taskType, 'Hamburg') || strcmp(taskParam.gParam.taskType, 'HamburgEEG') || strcmp(taskParam.gParam.taskType, 'HamburgCPOddballEEG')
 % Todo: share more code between Hamburg and Leipzig here. Major difference
 % is task loop
     

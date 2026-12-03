@@ -32,6 +32,12 @@ There is also a more specific EEG version focusing on social versus monetary fee
 
 To run this version, you should also use a config file. Start from the example <em>al_confettiEEGConfigExample</em> and follow the same procedure as explained above.
 
+### Changepoint-vs.-oddball EEG version (children)
+
+Version for the project "Mechanisms of sub-optimal Bayesian behaviour in children" (Kollakowski, Lehnen, Liu). Based on the common confetti-cannon task, with an additional oddball condition as in Nassar, Bruckner, & Frank (2019): two changepoint and two oddball blocks (60 trials each), condition-specific instructions and practice, child-friendly German instructions ("du"), and condition-specific EEG triggers for BrainVision Recorder (hardware connection still a placeholder).
+
+Start from <em>al_cpOddballEEGConfigExample</em> (outside of the git path) and see <em>Task/TaskVersions/ResearchUnit/CPOddballEEG/TRIGGERS.md</em> for design and trigger codes. Unit tests: <em>al_cpOddballEEGUnitTests</em>.
+
 ### Asymmetric-reward version
 
 The asymmetric-reward version gives different kinds of feedback inducing an interesting reward bias. Work in progress. PI: Jan Gläscher.

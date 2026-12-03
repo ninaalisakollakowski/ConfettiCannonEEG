@@ -11,7 +11,9 @@ classdef al_triggers
         
         sampleRate % sampling rate
         port % port code
-        session % session number
+        session % session number (serial-port handle, e.g., of the Brain Products TriggerBox)
+        device % trigger hardware ('none', 'triggerbox', 'parallel'); used by cpOddballEEG version
+        pulseDuration % duration of trigger pulse in s before port is reset to 0
         
     end
     
@@ -26,6 +28,8 @@ classdef al_triggers
             self.sampleRate = 500;
             self.port = hex2dec('E050');
             self.session = nan;
+            self.device = 'none';
+            self.pulseDuration = 0.005;
         end
     end
 end

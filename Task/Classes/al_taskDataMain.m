@@ -414,6 +414,99 @@ classdef al_taskDataMain
         end
 
 
+        function self = al_oddballData(self, taskParam, oddballProb, concentration, safe)
+            % AL_ODDBALLDATA This function generates the cannon outcomes
+            % of the oddball condition (Nassar, Bruckner, & Frank, 2019,
+            % eLife)
+            %
+            %   The aim of the cannon follows a von-Mises random walk
+            %   (concentration: taskParam.gParam.driftConc). On most trials,
+            %   the outcome is sampled around the cannon aim. With
+            %   probability oddballProb (and not within "safe" trials after
+            %   the last oddball), the outcome is an oddball that is sampled
+            %   uniformly across the circle and does not affect the cannon aim.
+            %
+            %   Input
+            %       self: Data-object instance
+            %       taskParam: Task-parameter-object instance
+            %       oddballProb: Oddball probability
+            %       concentration: Concentration of outcome distribution
+            %       safe: Number of trials after an oddball without oddballs
+            %
+            %   Output
+            %       self: Data-object instance
+
+            % Initialize safe counter (no oddball on first trial of block)
+            s = safe;
+
+            % Cycle over trials
+            for i = 1:self.trials
+
+                % Extract current block
+                self.block(i) = indicateBlock(self, taskParam, i);
+
+                % Cannon aim: new random aim at beginning of a block,
+                % otherwise random walk
+                if i == 1 || ismember(i, taskParam.gParam.blockIndices)
+                    self.distMean(i) = round(self.sampleRand('rand').*359);
+                    s = safe;
+                    self.TAC(i) = 0;
+                    newStart = true;
+                else
+                    self.distMean(i) = mod(self.sampleOutcome(self.distMean(i-1), taskParam.gParam.driftConc), 360);
+                    newStart = false;
+                end
+
+                % No changepoints in the oddball condition
+                self.cp(i) = 0;
+
+                % Store current concentration
+                self.concentration(i) = concentration;
+
+                % Sample oddball vs. regular outcome
+                if ~newStart && self.sampleRand('rand') < oddballProb && s == 0
+
+                    % Oddball: uniformly distributed across circle
+                    self.oddball(i) = 1;
+                    self.outcome(i) = round(self.sampleRand('rand').*359);
+                    s = safe;
+                    self.TAC(i) = 0; % here: trials after oddball
+                else
+
+                    % Regular outcome around cannon aim
+                    self.oddball(i) = 0;
+                    self.outcome(i) = mod(self.sampleOutcome(self.distMean(i), self.concentration(i)), 360);
+                    s = max([s-1, 0]);
+                    if ~newStart
+                        self.TAC(i) = self.TAC(i-1) + 1;
+                    end
+                end
+
+                % Generate catch trials (not on oddball trials)
+                if taskParam.gParam.useCatchTrials
+                    self.catchTrial(i) = self.generateCatchTrial(taskParam.gParam.catchTrialProb, self.oddball(i));
+                end
+
+                % Generate angular shield size
+                if isequal(taskParam.trialflow.shield, 'variable')
+                    self.allShieldSize(i) = self.getShieldSize(taskParam.gParam.shieldMin, taskParam.gParam.shieldMax, taskParam.gParam.shieldMu);
+                elseif isequal(taskParam.trialflow.shield, 'variableWithSD')
+                    self.allShieldSize(i) = self.getShieldSize(taskParam.gParam.shieldMin, taskParam.gParam.shieldMax, rad2deg(taskParam.circle.shieldFixedSizeFactor*sqrt(1/self.concentration(i))));
+                else
+                    self.allShieldSize(i) = rad2deg(taskParam.circle.shieldFixedSizeFactor*sqrt(1/self.concentration(i)));
+                end
+            end
+
+            % Store generative parameters
+            self.haz = repmat(oddballProb, self.trials, 1); % here: oddball probability
+            self.safe = repmat(safe, self.trials, 1);
+            self.driftConc = repmat(taskParam.gParam.driftConc, self.trials, 1);
+
+            % All shields have the same color
+            self.shieldType = ones(self.trials, 1);
+        end
+
+
         function self = al_confettiData(self, taskParam, haz, concentration, safe)
             % AL_CONFETTI This function generates the confetti shots
             %
@@ -844,6 +937,33 @@ classdef al_taskDataMain
                     s.passiveViewing = self.passiveViewing;
                     s.commitHash = self.commitHash; % todo: every version should finally have
                     % this
+
+                elseif isequal(self.taskType, 'HamburgCPOddballEEG')
+
+                    % Changepoint vs. oddball version for EEG (children)
+                    s.group = self.group;
+                    s.oddball = self.oddball;
+                    s.driftConc = self.driftConc;
+                    s.nParticles = self.nParticles;
+                    s.confettiStd = self.confettiStd;
+                    s.initialTendency = self.initialTendency;
+                    s.timestampOnset = self.timestampOnset;
+                    s.timestampBaseline = self.timestampBaseline;
+                    s.timestampPrediction = self.timestampPrediction;
+                    s.timestampFixCross1 = self.timestampFixCross1;
+                    s.timestampFixCross2 = self.timestampFixCross2;
+                    s.timestampFixCross3 = self.timestampFixCross3;
+                    s.timestampOutcome = self.timestampOutcome;
+                    s.timestampShield = self.timestampShield;
+                    s.timestampOffset = self.timestampOffset;
+                    s.actJitterFixCrossOutcome = self.actJitterFixCrossOutcome;
+                    s.actJitterOutcome = self.actJitterOutcome;
+                    s.actJitterFixCrossShield = self.actJitterFixCrossShield;
+                    s.actJitterShield = self.actJitterShield;
+                    s.triggers = self.triggers;
+                    s.sacc = self.sacc;
+                    s.rotationRad = self.rotationRad;
+                    s.commitHash = self.commitHash;
     
                 elseif isequal(self.taskType, 'HamburgEEG')
     
