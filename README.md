@@ -11,6 +11,39 @@ Statistical context dictates the relationship between feedback-related EEG signa
 
 The repository is frequently updated in the context of additional studies that use the task. Go to branch „franklabEEG“ (commit number a0b782e) for the version that was used in the paper. 
 
+## This branch: `feature/cpOddballEEG`
+
+This branch adds the **changepoint-vs.-oddball EEG version** for the project "Mechanisms of sub-optimal Bayesian behaviour in children" (Kollakowski, Lehnen, Liu; RU 5389). It is based on the common confetti-cannon task (`commonConfetti`) and adds the oddball condition of Nassar, Bruckner, & Frank (2019). All other task versions are unchanged.
+
+### Differences from the common confetti-cannon task
+
+| | commonConfetti (original) | cpOddballEEG (this branch) |
+|---|---|---|
+| Conditions | changepoint only, low vs. high noise (concentration 16 / 8) | changepoint vs. oddball, one noise level (concentration 12) |
+| Cannon aim | stable, occasional changepoints | changepoint: stable, occasional changepoints; oddball: slow random walk (drift concentration 30), occasional oddballs (outcome uniform on the circle, aim unchanged) |
+| Event rates | hazard rate 0.125 | `haz` = `oddballProb` = 0.26 on eligible trials; with 3 safe trials ≈ 0.14 of trials (≈ 8 events per block) |
+| Blocks | per noise condition | 2 changepoint + 2 oddball blocks × 60 trials, grouped by condition; order counterbalanced (cBal 1: changepoint first, 2: oddball first); optional single-condition sessions (`runConditions`) |
+| Instructions | general introduction, practice with low/high noise | general introduction + condition-specific introduction ("cannon turns" vs. "gust of wind") with practice using a visible and a hidden cannon before each condition |
+| Language | German and English, formal ("Sie") | German, informal "du" for children (formal "Sie" via `formalAddress = true`) |
+| Outcome phase | fixation 2 s + 0–1 s jitter, outcome 0.65 s + 0–0.15 s jitter (for pupillometry) | as in Nassar et al. (2019): fixation 0.5 s + 0–0.5 s jitter, outcome 0.5 s without jitter |
+| EEG triggers | generic codes | condition-specific codes (e.g., outcome 50/51 changepoint condition, 60/61 oddball condition), block and session markers; hardware layer for BrainVision Recorder is a placeholder |
+| Removed | — | eye tracking, pupillometry baseline, fMRI/MEG, passive viewing, asymmetric reward |
+| Configuration | `al_commonConfettiConfigExample` | `al_cpOddballEEGConfigExample`; unset fields take defaults from `RunCPOddballEEGVersion`; practice criteria configurable |
+
+### New and changed files
+
+* New task version: `Task/TaskVersions/ResearchUnit/CPOddballEEG/` (run script, conditions, trial loop, instructions and texts, outcome generation per block, trigger codes and trigger hardware layer, config example, `TRIGGERS.md`).
+* Unit tests: `Methods/al_cpOddballEEGUnitTests.m`.
+* Small changes to shared code (other versions keep working as before):
+  * `al_taskDataMain`: new method `al_oddballData` and save branch for task type `HamburgCPOddballEEG`
+  * `al_sendTrigger`: branch for the new trigger codes and hardware layer
+  * `al_gparam`: new field `oddballProb`; `al_triggers`: new fields `device` and `pulseDuration`
+  * `al_introduceConfetti`, `al_introduceShieldMiss`: new task type added
+
+### Open to-dos before piloting
+
+Lab settings (screen, data directory), child-specific practice defaults, trigger hardware (TriggerBox COM port or parallel port, timing check), and a first test run in MATLAB. See `TRIGGERS.md` for design details and trigger codes.
+
 ## Task Versions: Research Unit
 
 For the research unit and related projects, we have different task versions.
@@ -34,7 +67,7 @@ To run this version, you should also use a config file. Start from the example <
 
 ### Changepoint-vs.-oddball EEG version (children)
 
-Version for the project "Mechanisms of sub-optimal Bayesian behaviour in children" (Kollakowski, Lehnen, Liu). Based on the common confetti-cannon task, with an additional oddball condition as in Nassar, Bruckner, & Frank (2019): two changepoint and two oddball blocks (60 trials each), condition-specific instructions and practice, child-friendly German instructions ("du"), and condition-specific EEG triggers for BrainVision Recorder (hardware connection still a placeholder).
+Version for the project "Mechanisms of sub-optimal Bayesian behaviour in children" (Kollakowski, Lehnen, Liu). Based on the common confetti-cannon task, with an additional oddball condition as in Nassar, Bruckner, & Frank (2019). See [This branch](#this-branch-featurecpoddballeeg) above for all differences from the common version.
 
 Start from <em>al_cpOddballEEGConfigExample</em> (outside of the git path) and see <em>Task/TaskVersions/ResearchUnit/CPOddballEEG/TRIGGERS.md</em> for design and trigger codes. Unit tests: <em>al_cpOddballEEGUnitTests</em>.
 
