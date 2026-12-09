@@ -28,8 +28,8 @@ config.practiceTrialCriterionEstErr = 9; % ... have an estimation error >= this 
 config.formalAddress = false; % false: "du" (children); true: "Sie" (adult sample)
 
 % Display (adjust to lab set-up)
-config.screenSize = get(0,'MonitorPositions')*1;
-config.screenNumber = 1;
+config.ptbScreen = []; % [] = last Psychtoolbox screen (Windows: 2 = DISPLAY2; Linux/macOS: 1 = second monitor)
+config.windowRect = []; % [] = full screen; Linux with one X screen across two monitors: e.g., [1920 0 3840 1080]
 config.distance2screen = 700; % mm
 config.screenWidthInMM = 309.40;
 config.dataDirectory = '~/Dropbox/AdaptiveLearning/DataDirectory';

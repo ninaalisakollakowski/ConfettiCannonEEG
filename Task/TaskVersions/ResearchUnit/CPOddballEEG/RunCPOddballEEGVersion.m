@@ -70,9 +70,8 @@ defaults.sentenceLength = 100;
 defaults.textSize = 35;
 defaults.headerSize = 50;
 defaults.vSpacing = 1;
-defaults.screenSize = get(0,'MonitorPositions')*1;
-defaults.globalScreenBorder = 0;
-defaults.screenNumber = 1;
+defaults.ptbScreen = []; % Psychtoolbox screen number; [] = max(Screen('Screens')), usually the second monitor (see al_cpOddballEEGOpenWindow)
+defaults.windowRect = []; % [] = full screen; or [left top right bottom], e.g., Linux with one X screen across two monitors: [1920 0 3840 1080]
 defaults.s = 40;
 defaults.enter = 37;
 defaults.five = 15;
@@ -131,6 +130,16 @@ if mod(config.practTrialsHid, config.cannonPractNumOutcomes) ~= 0
 end
 if ~isequal(config.language, 'German')
     error('Currently, only German instructions are implemented')
+end
+
+% Psychtoolbox screen and window
+if isempty(config.ptbScreen)
+    ptbScreen = max(Screen('Screens'));
+else
+    ptbScreen = config.ptbScreen;
+end
+if config.debug && isempty(config.windowRect)
+    config.windowRect = [50 50 1330 770]; % small window for debugging
 end
 
 % Design structure (passed to conditions function)
@@ -212,7 +221,7 @@ gParam.sendTrigger = config.sendTrigger;
 gParam.scanner = false;
 gParam.uke = false;
 gParam.joy = nan;
-gParam.screenNumber = config.screenNumber;
+gParam.screenNumber = ptbScreen + 1; % shared code convention: screenNumber - 1 = Psychtoolbox screen
 gParam.customInstructions = true; % texts from al_cpOddballEEGInstructionText
 gParam.language = config.language;
 gParam.commitHash = al_getGitCommitHash();
@@ -353,8 +362,13 @@ display = al_display();
 if config.noPtbWarnings
     display.screen_warnings();
 end
-display.screensize = config.screenSize;
-display.globalScreenBorder = config.globalScreenBorder;
+% Screen size from Psychtoolbox (works on Windows, Linux, macOS and with
+% several monitors); needed before opening for degrees visual angle
+if isempty(config.windowRect)
+    display.screensize = Screen('Rect', ptbScreen);
+else
+    display.screensize = [0, 0, RectWidth(config.windowRect), RectHeight(config.windowRect)];
+end
 display.distance2screen = config.distance2screen;
 display.screenWidthInMM = config.screenWidthInMM;
 display.useDegreesVisualAngle = config.useDegreesVisualAngle;
@@ -366,12 +380,12 @@ else
     display.imageRect = imageRectPixel;
 end
 
-display = display.openWindow(gParam);
+display = al_cpOddballEEGOpenWindow(display, ptbScreen, config.windowRect, display.backgroundCol);
 display = display.createRects();
 display = display.createTextures(trialflow.cannonType);
 
 if config.hidePtbCursor
-    HideCursor(config.screenNumber-1);
+    HideCursor(ptbScreen);
 end
 ListenChar(2);
 
