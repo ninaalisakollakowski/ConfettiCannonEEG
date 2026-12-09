@@ -23,6 +23,8 @@ config.practTrialsVis = 10;
 config.practTrialsHid = 10;
 config.condPractTrialsVis = 15;
 config.condPractTrialsHid = 15;
+config.practiceTrialCriterionNTrials = 2; % practice repeated if more trials than this ...
+config.practiceTrialCriterionEstErr = 9; % ... have an estimation error >= this value (degrees)
 config.formalAddress = false; % false: "du" (children); true: "Sie" (adult sample)
 
 % Display (adjust to lab set-up)
