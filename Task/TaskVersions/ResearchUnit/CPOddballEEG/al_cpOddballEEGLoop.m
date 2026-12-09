@@ -2,11 +2,11 @@ function taskData = al_cpOddballEEGLoop(taskParam, condition, taskData, trial, f
 %AL_CPODDBALLEEGLOOP This function runs the trials of the
 % changepoint-vs.-oddball EEG version of the confetti-cannon task
 %
-%   The trial structure and timing are identical to the common
-%   confetti-cannon version (al_confettiLoop), so that EEG data of the
-%   changepoint condition can be compared to other projects of the
-%   research unit. Differences: condition-specific EEG triggers
-%   (see al_cpOddballEEGTriggerCodes) and child-friendly feedback texts.
+%   The trial structure is identical to the common confetti-cannon
+%   version (al_confettiLoop). Durations of the outcome phase are set in
+%   RunCPOddballEEGVersion (adapted to Nassar et al., 2019). Differences
+%   to al_confettiLoop: condition-specific EEG triggers (see
+%   al_cpOddballEEGTriggerCodes) and child-friendly feedback texts.
 %
 %   Trial sequence (static version)
 %       jittered ITI -> baseline fixation -> prediction (self-paced)

@@ -39,8 +39,8 @@ defaults = struct();
 defaults.trialsExp = 60; % trials per block
 defaults.nBlocksPerCondition = 2; % blocks per condition
 defaults.runConditions = 'both'; % 'both', 'changepoint', or 'oddball' (two-session design)
-defaults.haz = 0.125; % generative hazard rate (empirical rate incl. first trial of block: ~0.14)
-defaults.oddballProb = 0.14; % oddball probability
+defaults.haz = 0.26; % hazard rate on eligible trials; with safe = 3: empirical changepoint rate ~0.14 (excl. first trial of block)
+defaults.oddballProb = 0.26; % oddball probability on eligible trials; with safe = 3: empirical oddball rate ~0.14
 defaults.concentration = 12; % concentration (precision) of confetti shots
 defaults.driftConc = 30; % concentration of cannon drift in oddball condition
 defaults.safe = 3; % minimum number of trials between changepoints/oddballs
@@ -61,7 +61,7 @@ defaults.cannonPractNumOutcomes = 5; % cannon-mean practice: shots per estimate
 defaults.cannonPractFailCrit = 3; % maximum number of repetitions of practice blocks
 defaults.formalAddress = false; % false: "du" (children), true: "Sie" (adults)
 
-% Timing (identical to common confetti-cannon version)
+% Timing (outcome phase as in Nassar et al., 2019; see timingParam below)
 defaults.baselineFixLength = 0.25;
 
 % Display and input
@@ -263,19 +263,24 @@ keys.five = config.five;
 
 % ---------------------------------------------
 % Create object instance with timing parameters
-% (identical to common confetti-cannon version)
+% Outcome phase adapted to Nassar et al. (2019): short fixation before
+% the outcome (Nassar: 500 ms; here 500 ms + 0-500 ms jitter so that the
+% outcome onset is not predictable) and outcome shown for 500 ms without
+% jitter. The common version used longer durations for pupillometry.
+% Fixation before shield (0.7 s + 0-0.6 s jitter, mean 1 s) matches the
+% 1000 ms of Nassar et al. (2019) on average.
 % ---------------------------------------------
 
 timingParam = al_timing();
 timingParam.baselineFixLength = config.baselineFixLength;
 timingParam.cannonBallAnimation = 0.9;
-timingParam.fixCrossOutcome = 2;
+timingParam.fixCrossOutcome = 0.5;
 timingParam.fixCrossShield = 0.7;
 timingParam.fixedITI = 1.0;
-timingParam.jitterFixCrossOutcome = 1;
+timingParam.jitterFixCrossOutcome = 0.5;
 timingParam.jitterFixCrossShield = 0.6;
-timingParam.outcomeLength = 0.65;
-timingParam.jitterOutcome = 0.15;
+timingParam.outcomeLength = 0.5;
+timingParam.jitterOutcome = 0;
 timingParam.shieldLength = 0.65;
 timingParam.jitterShield = 0.15;
 timingParam.jitterITI = 0.5;

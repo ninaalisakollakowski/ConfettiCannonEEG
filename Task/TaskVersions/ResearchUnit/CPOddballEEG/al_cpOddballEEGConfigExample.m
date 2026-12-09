@@ -10,8 +10,8 @@ config = struct();
 config.trialsExp = 60;
 config.nBlocksPerCondition = 2;
 config.runConditions = 'both'; % 'changepoint' or 'oddball' for two-session design
-config.haz = 0.125; % generative hazard rate (empirical ~0.14 incl. first trial of block)
-config.oddballProb = 0.14;
+config.haz = 0.26; % with safe = 3: empirical changepoint rate ~0.14 (excl. first trial of block)
+config.oddballProb = 0.26; % with safe = 3: empirical oddball rate ~0.14
 config.concentration = 12;
 config.driftConc = 30;
 config.useCatchTrials = true;

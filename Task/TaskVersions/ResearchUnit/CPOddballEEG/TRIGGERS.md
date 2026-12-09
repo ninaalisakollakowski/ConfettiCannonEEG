@@ -14,13 +14,14 @@ Based on the common confetti-cannon version and on Nassar, Bruckner & Frank (201
 | | Changepoint condition | Oddball condition |
 |---|---|---|
 | Cannon aim | stable, occasionally re-sampled uniformly (changepoint) | slow von-Mises random walk (`driftConc` = 30) |
-| Surprising event | changepoint, generative hazard rate 0.125 (≈ 0.14 incl. first trial) | oddball: outcome uniform on the circle, prob. 0.14; aim unchanged |
+| Surprising event | changepoint, `haz` = 0.26 on eligible trials (≈ 0.14 of all trials, excl. first trial of block) | oddball: outcome uniform on the circle, `oddballProb` = 0.26 on eligible trials (≈ 0.14 of all trials); aim unchanged |
 | Outcomes | von Mises around aim (`concentration`) | von Mises around aim (`concentration`) |
 
 * Default: 2 blocks per condition × 60 trials, grouped by condition (cBal).
 * Before each condition: explanation of the generative process ("cannon turns" vs. "gust of wind"), practice with visible cannon, practice with hidden cannon.
 * `runConditions = 'changepoint'` / `'oddball'` runs only one condition (two-session option from the proposal).
-* Trial timing is identical to the common version (comparability with P7).
+* After each changepoint/oddball, 3 trials without a new event (`safe` = 3). Therefore the per-trial probabilities (0.26) are higher than the resulting rates (≈ 0.14, about 8 events per 60-trial block).
+* Outcome phase as in Nassar et al. (2019): fixation 500 ms + 0–500 ms jitter, outcome 500 ms, then fixation 0.7 s + 0–0.6 s jitter (mean 1 s) until the shield. Trial structure otherwise as in the common version.
 * Catch trials (cannon visible during prediction, p = 0.1) are on by default; never on changepoint/oddball trials.
 
 ## Trigger codes
