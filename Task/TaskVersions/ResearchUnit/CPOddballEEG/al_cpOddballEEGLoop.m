@@ -41,21 +41,11 @@ Screen('TextSize', taskParam.display.window.onScreen, taskParam.strings.textSize
 Screen('TextFont', taskParam.display.window.onScreen, 'Arial');
 Screen('FillRect', taskParam.display.window.onScreen, taskParam.colors.background);
 
-% Initialize and start eye-tracker (optional)
-if taskParam.gParam.eyeTracker
-    taskParam.eyeTracker = taskParam.eyeTracker.initializeEyeLink(taskParam, file_name_suffix);
-    taskParam = taskParam.eyeTracker.startRecording(taskParam);
-end
-
 % Not a passive-viewing version
 taskData.passiveViewingCondition = false;
 
 % Store commit hash
 taskData.commitHash = taskParam.gParam.commitHash;
-
-if taskParam.gParam.eyeTracker && taskParam.gParam.onlineSaccades
-    eyeused = Eyelink('EyeAvailable');
-end
 
 % Experimental trials vs. practice (determines jitter and durations)
 isExpTiming = isequal(taskParam.trialflow.exp, 'exp') || isequal(taskParam.trialflow.exp, 'practHid');
@@ -64,12 +54,6 @@ isExpTiming = isequal(taskParam.trialflow.exp, 'exp') || isequal(taskParam.trial
 % -----------------
 
 for i = 1:trial
-
-    % Trial number on eye-tracker display (optional)
-    if taskParam.gParam.eyeTracker
-        Eyelink('command', 'record_status_message "TRIAL %d/%d"', i, trial);
-        Eyelink('message', 'TRIALID %d', i);
-    end
 
     % Save constant variables on each trial
     taskData.currTrial(i) = i;
@@ -269,10 +253,6 @@ for i = 1:trial
         fprintf('Fixation-cross 2 duration: %.5f\n', taskData.timestampShield(i) - taskData.timestampFixCross2(i))
     end
 
-    if taskParam.gParam.eyeTracker && taskParam.gParam.onlineSaccades
-        taskData.sacc(i) = taskParam.eyeTracker.checkSaccade(eyeused, taskParam.display.zero);
-    end
-
     % Fixation 3: white dot, blinks allowed (static version)
     % ------------------------------------------------------
 
@@ -312,14 +292,6 @@ taskData.rotationRad = taskParam.circle.rotationRad;
 % ---------------------------
 
 if ~taskParam.unitTest.run
-
-    % Save Eyelink data
-    if taskParam.gParam.eyeTracker && isequal(taskParam.trialflow.saveEtData, 'true')
-        et_path = pwd;
-        et_file_name = [taskParam.eyeTracker.et_file_name, '.edf'];
-        al_saveEyelinkData(et_path, et_file_name)
-        Eyelink('StopRecording');
-    end
 
     % Save behavioral data
     if isequal(taskParam.trialflow.saveData, 'true')

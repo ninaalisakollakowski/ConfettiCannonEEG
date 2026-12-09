@@ -83,16 +83,10 @@ defaults.dataDirectory = '~/Dropbox/AdaptiveLearning/DataDirectory';
 defaults.useDegreesVisualAngle = true;
 defaults.distance2screen = 700;
 defaults.screenWidthInMM = 309.40;
-defaults.screenHeightInMM = 210;
 defaults.rotationRadPixel = 140;
 defaults.rotationRadDeg = 2.5;
 defaults.noPtbWarnings = false;
 defaults.predSpotCircleTolerance = 2;
-
-% Eye tracking (optional)
-defaults.eyeTracker = false;
-defaults.onlineSaccades = false;
-defaults.saccThres = 1;
 
 % EEG triggers (BrainVision Recorder)
 defaults.sendTrigger = false; % send triggers to EEG
@@ -211,8 +205,7 @@ gParam.safe = config.safe;
 gParam.rewMag = 0.1;
 gParam.dataDirectory = config.dataDirectory;
 gParam.meg = false;
-gParam.eyeTracker = config.eyeTracker;
-gParam.onlineSaccades = config.onlineSaccades;
+gParam.eyeTracker = false; % no eye tracking in this study (flag is checked by shared functions)
 gParam.sendTrigger = config.sendTrigger;
 gParam.scanner = false;
 gParam.uke = false;
@@ -430,20 +423,6 @@ elseif config.sendTrigger && isequal(config.triggerDevice, 'parallel')
     error('Parallel-port triggers are not implemented yet (placeholder)')
 end
 
-% ---------------------------------------------------
-% Create object instance with eye-tracking parameters
-% ---------------------------------------------------
-
-eyeTracker = al_eyeTracker(display);
-eyeTracker.dist = config.distance2screen/10;
-eyeTracker.width = config.screenWidthInMM/10;
-eyeTracker.height = config.screenHeightInMM/10;
-eyeTracker.frameDur = Screen('GetFlipInterval', display.window.onScreen);
-eyeTracker.frameRate = Screen('NominalFrameRate', display.window.onScreen);
-eyeTracker.resolutionX = config.screenSize(3);
-eyeTracker = eyeTracker.estimatePixelsPerDegree;
-eyeTracker.saccThres = config.saccThres;
-
 % ---------------------------------------
 % Put all object instances in task object
 % ---------------------------------------
@@ -461,7 +440,6 @@ taskParam.display = display;
 taskParam.subject = subject;
 taskParam.unitTest = unitTest;
 taskParam.triggers = triggers;
-taskParam.eyeTracker = eyeTracker;
 taskParam.instructionText = instructionText;
 
 % Background color: fixed value of research unit (see common version)

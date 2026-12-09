@@ -30,7 +30,6 @@ config.screenSize = get(0,'MonitorPositions')*1;
 config.screenNumber = 1;
 config.distance2screen = 700; % mm
 config.screenWidthInMM = 309.40;
-config.screenHeightInMM = 210;
 config.dataDirectory = '~/Dropbox/AdaptiveLearning/DataDirectory';
 config.printTiming = false;
 

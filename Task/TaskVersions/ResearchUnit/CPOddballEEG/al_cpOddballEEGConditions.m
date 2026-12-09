@@ -42,7 +42,6 @@ taskParam.trialflow.shieldAppearance = 'lines';
 taskParam.trialflow.cannon = 'hide cannon';
 taskParam.trialflow.confetti = 'show confetti cloud';
 taskParam.trialflow.saveData = 'true';
-taskParam.trialflow.saveEtData = 'true';
 taskParam.trialflow.exp = 'exp';
 taskParam.cannon = taskParam.cannon.al_staticConfettiCloud(taskParam.trialflow.colors, taskParam.display);
 

@@ -961,7 +961,6 @@ classdef al_taskDataMain
                     s.actJitterFixCrossShield = self.actJitterFixCrossShield;
                     s.actJitterShield = self.actJitterShield;
                     s.triggers = self.triggers;
-                    s.sacc = self.sacc;
                     s.rotationRad = self.rotationRad;
                     s.commitHash = self.commitHash;
     

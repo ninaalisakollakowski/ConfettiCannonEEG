@@ -23,7 +23,6 @@ function al_cpOddballEEGInstructions(taskParam, part, design)
 txt = taskParam.instructionText;
 
 % Practice: no EEG triggers are sent (only during trialflow.exp = 'exp')
-taskParam.trialflow.saveEtData = 'false';
 
 % Set text size and font
 Screen('TextSize', taskParam.display.window.onScreen, taskParam.strings.textSize);
