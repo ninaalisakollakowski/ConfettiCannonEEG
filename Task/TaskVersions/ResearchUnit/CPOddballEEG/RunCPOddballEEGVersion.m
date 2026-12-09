@@ -48,15 +48,21 @@ defaults.useCatchTrials = true; % cannon occasionally visible
 defaults.catchTrialProb = 0.1; % probability of catch trial
 
 % Instructions and practice
+% Values as in the children's lab version (Zixin-Liu-1/child_commonConfetti_Tobii,
+% branch uninstructedPilot): practTrialsVis 10, practTrialsHid 20,
+% cannonPractCriterion 4, cannonPractNumOutcomes 5, cannonPractFailCrit 3,
+% practiceTrialCriterionNTrials 2, practiceTrialCriterionEstErr 9.
+% Condition practice (new in this version) uses the same numbers of trials
+% as the general practice with visible and hidden cannon.
 defaults.runIntro = true; % run instructions and practice
 defaults.runConditionIntro = true; % condition-specific introduction and practice
 defaults.practTrialsVis = 10; % general practice with visible cannon (max 20)
-defaults.practTrialsHid = 10; % cannon-mean practice (multiple of cannonPractNumOutcomes)
-defaults.condPractTrialsVis = 15; % condition practice with visible cannon
-defaults.condPractTrialsHid = 15; % condition practice with hidden cannon
+defaults.practTrialsHid = 20; % cannon-mean practice (multiple of cannonPractNumOutcomes)
+defaults.condPractTrialsVis = 10; % condition practice with visible cannon (= practTrialsVis)
+defaults.condPractTrialsHid = 20; % condition practice with hidden cannon (= practTrialsHid)
 defaults.practiceTrialCriterionNTrials = 2; % visible-cannon practice: repeated if more trials than this exceed the error threshold
 defaults.practiceTrialCriterionEstErr = 9; % visible-cannon practice: estimation-error threshold (degrees)
-defaults.cannonPractCriterion = 2; % cannon-mean practice: number of correct estimates required (here: all)
+defaults.cannonPractCriterion = 4; % cannon-mean practice: number of correct estimates required (here: all 4)
 defaults.cannonPractNumOutcomes = 5; % cannon-mean practice: shots per estimate
 defaults.cannonPractFailCrit = 3; % maximum number of repetitions of practice blocks
 defaults.formalAddress = false; % false: "du" (children), true: "Sie" (adults)

@@ -20,11 +20,14 @@ config.useCatchTrials = true;
 config.runIntro = true;
 config.runConditionIntro = true;
 config.practTrialsVis = 10;
-config.practTrialsHid = 10;
-config.condPractTrialsVis = 15;
-config.condPractTrialsHid = 15;
+config.practTrialsHid = 20;
+config.condPractTrialsVis = 10;
+config.condPractTrialsHid = 20;
 config.practiceTrialCriterionNTrials = 2; % practice repeated if more trials than this ...
 config.practiceTrialCriterionEstErr = 9; % ... have an estimation error >= this value (degrees)
+config.cannonPractCriterion = 4; % cannon-mean practice: correct estimates required
+config.cannonPractNumOutcomes = 5; % cannon-mean practice: shots per estimate
+config.cannonPractFailCrit = 3; % maximum repetitions of practice blocks
 config.formalAddress = false; % false: "du" (children); true: "Sie" (adult sample)
 
 % Display (adjust to lab set-up)
