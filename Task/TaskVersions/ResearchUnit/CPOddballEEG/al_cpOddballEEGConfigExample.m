@@ -25,7 +25,7 @@ config.condPractTrialsVis = 10;
 config.condPractTrialsHid = 20;
 config.practiceTrialCriterionNTrials = 2; % practice repeated if more trials than this ...
 config.practiceTrialCriterionEstErr = 9; % ... have an estimation error >= this value (degrees)
-config.cannonPractCriterion = 4; % cannon-mean practice: correct estimates required
+config.cannonPractCriterion = 2; % cannon-mean practice: correct estimates required per round (max. practTrialsHid / cannonPractNumOutcomes)
 config.cannonPractNumOutcomes = 5; % cannon-mean practice: shots per estimate
 config.cannonPractFailCrit = 3; % maximum repetitions of practice blocks
 config.formalAddress = false; % false: "du" (children); true: "Sie" (adult sample)
