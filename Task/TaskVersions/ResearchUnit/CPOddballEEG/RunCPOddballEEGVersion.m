@@ -78,9 +78,9 @@ defaults.headerSize = 50;
 defaults.vSpacing = 1;
 defaults.ptbScreen = []; % Psychtoolbox screen number; [] = max(Screen('Screens')), usually the second monitor (see al_cpOddballEEGOpenWindow)
 defaults.windowRect = []; % [] = full screen; or [left top right bottom], e.g., Linux with one X screen across two monitors: [1920 0 3840 1080]
-defaults.s = 40;
-defaults.enter = 37;
-defaults.five = 15;
+defaults.s = []; % key codes: [] = determined with KbName on the current operating system
+defaults.enter = []; % (fixed codes differ: Return is 13 on Windows, 37 on Linux, 40 on macOS)
+defaults.five = [];
 defaults.defaultParticles = false;
 defaults.debug = false;
 defaults.showConfettiThreshold = false;
@@ -272,9 +272,23 @@ colors = al_colors(nParticles);
 % Keys
 keys = al_keys();
 keys = al_kbdev(keys);
-keys.s = config.s;
-keys.enter = config.enter;
-keys.five = config.five;
+% Key codes via KbName, so that keys work on Windows, Linux, and macOS
+% (a fixed code such as 37 is Return on Linux but LeftArrow on Windows)
+if isempty(config.s)
+    keys.s = KbName('s');
+else
+    keys.s = config.s;
+end
+if isempty(config.enter)
+    keys.enter = KbName('Return');
+else
+    keys.enter = config.enter;
+end
+if isempty(config.five)
+    keys.five = KbName('5%');
+else
+    keys.five = config.five;
+end
 
 % ---------------------------------------------
 % Create object instance with timing parameters
