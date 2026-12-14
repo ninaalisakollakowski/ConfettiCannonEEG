@@ -134,6 +134,13 @@ end
 if mod(config.practTrialsHid, config.cannonPractNumOutcomes) ~= 0
     error('practTrialsHid must be a multiple of cannonPractNumOutcomes')
 end
+nCannonEstimates = config.practTrialsHid / config.cannonPractNumOutcomes;
+if config.cannonPractCriterion > nCannonEstimates
+    error(['cannonPractCriterion (%d) is larger than the number of cannon estimates per practice round ' ...
+        '(practTrialsHid / cannonPractNumOutcomes = %d / %d = %d). The practice could never be passed. ' ...
+        'Increase practTrialsHid or reduce cannonPractCriterion in your config.'], ...
+        config.cannonPractCriterion, config.practTrialsHid, config.cannonPractNumOutcomes, nCannonEstimates)
+end
 if ~isequal(config.language, 'German')
     error('Currently, only German instructions are implemented')
 end
