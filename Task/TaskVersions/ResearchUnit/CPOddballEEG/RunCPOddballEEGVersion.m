@@ -52,6 +52,7 @@ defaults.catchTrialProb = 0.1; % probability of catch trial
 % branch uninstructedPilot): practTrialsVis 10, practTrialsHid 20,
 % cannonPractCriterion 4, cannonPractNumOutcomes 5, cannonPractFailCrit 3,
 % practiceTrialCriterionNTrials 2, practiceTrialCriterionEstErr 9.
+% Deviation: cannonPractCriterion = 2 (decision 14.12.2026).
 % Condition practice (new in this version) uses the same numbers of trials
 % as the general practice with visible and hidden cannon.
 defaults.runIntro = true; % run instructions and practice
@@ -62,7 +63,7 @@ defaults.condPractTrialsVis = 10; % condition practice with visible cannon (= pr
 defaults.condPractTrialsHid = 20; % condition practice with hidden cannon (= practTrialsHid)
 defaults.practiceTrialCriterionNTrials = 2; % visible-cannon practice: repeated if more trials than this exceed the error threshold
 defaults.practiceTrialCriterionEstErr = 9; % visible-cannon practice: estimation-error threshold (degrees)
-defaults.cannonPractCriterion = 4; % cannon-mean practice: number of correct estimates required (here: all 4)
+defaults.cannonPractCriterion = 2; % cannon-mean practice: correct estimates required per round (here: 2 of 4)
 defaults.cannonPractNumOutcomes = 5; % cannon-mean practice: shots per estimate
 defaults.cannonPractFailCrit = 3; % maximum number of repetitions of practice blocks
 defaults.formalAddress = false; % false: "du" (children), true: "Sie" (adults)
